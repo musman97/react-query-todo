@@ -1,10 +1,11 @@
+import { ScreenContainer } from "@/components";
 import { JSX } from "react";
 import { Text, View } from "react-native";
 
 export function HomeScreen(): JSX.Element {
     return (
-        <View>
+        <ScreenContainer>
             <Text>Home Screen</Text>
-        </View>
+        </ScreenContainer>
     );
 }
