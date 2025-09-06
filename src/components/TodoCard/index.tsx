@@ -6,9 +6,7 @@ import AntDesign from "@expo/vector-icons/AntDesign";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 
 export function TodoCard({
-    title,
-    description,
-    completed,
+    todo: { title, description, completed },
     onToggleComplete,
     onDelete,
 }: TodoCardProps): JSX.Element {

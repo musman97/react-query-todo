@@ -1,10 +1,3 @@
-import { AppEnv, SelectedAppEnv } from "~/constants";
-
-const BaseUrls = {
-    [AppEnv.Staging]: "www.expamle-staging.com/",
-    [AppEnv.Prod]: "www.example-prod.com/",
-};
-
 export enum ApiErrorMessage {
     General = "Something went wrong",
     Network = "Network error",
@@ -29,13 +22,12 @@ export enum ApiState {
     Failure = "Failure",
 }
 
+const todos = "/articles";
 export const ApiEndpoints = {
-    User: {
-        Login: "auth/login",
-    },
+    todos: `${todos}`,
 };
 
-export const BaseUrl = BaseUrls[SelectedAppEnv];
+export const BaseUrl = "https://95856d44bb07.ngrok-free.app/api";
 
 export const NetworkErrorMessage = "Network Error";
 

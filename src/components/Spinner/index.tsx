@@ -8,7 +8,7 @@ export function Spinner(props: SpinnerProps) {
     return (
         <Modal style={GlobalStyles.f1} transparent visible={props.visible}>
             <View style={styles.container}>
-                <ActivityIndicator color="#fff" size="large" />
+                <ActivityIndicator color="#000" size="large" />
             </View>
         </Modal>
     );

@@ -1,7 +1,7 @@
+import { Todo } from "@/core/models";
+
 export interface TodoCardProps {
-    title: string;
-    description?: string;
-    completed: boolean;
+    todo: Todo;
     onToggleComplete: () => void;
     onDelete: () => void;
 }
