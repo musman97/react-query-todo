@@ -1,11 +1,16 @@
-import { ScreenContainer } from "@/components";
+import { ScreenContainer, TodoCard } from "@/components";
 import { JSX } from "react";
-import { Text, View } from "react-native";
 
 export function HomeScreen(): JSX.Element {
     return (
         <ScreenContainer>
-            <Text>Home Screen</Text>
+            <TodoCard
+                title="Sample Todo"
+                description="This is a sample todo item"
+                completed={false}
+                onToggleComplete={() => {}}
+                onDelete={() => {}}
+            />
         </ScreenContainer>
     );
 }
