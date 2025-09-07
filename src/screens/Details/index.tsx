@@ -1,15 +1,19 @@
-import { ScreenContainer } from "@/components";
+import { ScreenContainer, Spinner } from "@/components";
 import { DetailsScreenProps } from "@/navigation";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { JSX, useState } from "react";
 import { Button, TextInput, TouchableOpacity } from "react-native";
 import { styles } from "./styles";
+import { useAddTodoMutation } from "@/core/react-query";
+import { dismissKeyboard } from "@/utils";
 
 export function DetailsScreen({
     navigation,
     route,
 }: DetailsScreenProps): JSX.Element {
     const { todo } = route?.params ?? {};
+
+    const { isPending, mutate } = useAddTodoMutation();
 
     const [title, setTitle] = useState(() => todo?.title ?? "");
     const [description, setDescription] = useState(
@@ -18,7 +22,13 @@ export function DetailsScreen({
 
     const onTitleTextChanged = (text: string) => setTitle(text);
     const onDescriptionTextChanged = (text: string) => setDescription(text);
-    const onTodoSaved = () => {};
+    const onTodoSaved = () => {
+        dismissKeyboard();
+        mutate(
+            { title, description },
+            { onSuccess: () => navigation.goBack() }
+        );
+    };
 
     return (
         <ScreenContainer>
@@ -42,6 +52,8 @@ export function DetailsScreen({
             />
 
             <Button title="Save" onPress={onTodoSaved} />
+
+            <Spinner visible={isPending} />
         </ScreenContainer>
     );
 }

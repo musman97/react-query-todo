@@ -4,7 +4,7 @@ import { todoQueries } from "@/core/react-query";
 import { HomeScreenProps, RouteName } from "@/navigation";
 import { GlobalStyles } from "@/theme";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { JSX } from "react";
+import { JSX, useEffect } from "react";
 import {
     ActivityIndicator,
     Button,
@@ -13,13 +13,32 @@ import {
 } from "react-native";
 
 export function HomeScreen({ navigation }: HomeScreenProps): JSX.Element {
-    const { data, isFetching, isFetchingNextPage, refetch } = useInfiniteQuery(
-        todoQueries.list()
-    );
+    const {
+        data,
+        isPending,
+        isRefetching,
+        isFetchingNextPage,
+        fetchNextPage,
+        hasNextPage,
+        refetch,
+    } = useInfiniteQuery(todoQueries.list());
     const todos = data?.pages.flatMap((page) => page.value?.data ?? []) ?? [];
 
     const onToggleCompleteTodo = (todo: Todo) => () => {};
     const onDeleteTodo = (todo: Todo) => () => {};
+    const onEndReached = () => {
+        if (hasNextPage && !isFetchingNextPage) {
+            fetchNextPage();
+        }
+    };
+
+    useEffect(() => {
+        const unsubscribe = navigation.addListener("focus", () => {
+            refetch();
+        });
+
+        return unsubscribe;
+    }, [navigation, refetch]);
 
     return (
         <ScreenContainer>
@@ -42,7 +61,7 @@ export function HomeScreen({ navigation }: HomeScreenProps): JSX.Element {
                 )}
                 refreshControl={
                     <RefreshControl
-                        refreshing={isFetching}
+                        refreshing={isRefetching}
                         onRefresh={refetch}
                     />
                 }
@@ -51,6 +70,8 @@ export function HomeScreen({ navigation }: HomeScreenProps): JSX.Element {
                         <ActivityIndicator color="#000" size="large" />
                     ) : null
                 }
+                onEndReachedThreshold={0.5}
+                onEndReached={onEndReached}
             />
 
             <Button
@@ -62,7 +83,7 @@ export function HomeScreen({ navigation }: HomeScreenProps): JSX.Element {
                 }
             />
 
-            <Spinner visible={isFetching} />
+            <Spinner visible={isPending} />
         </ScreenContainer>
     );
 }
