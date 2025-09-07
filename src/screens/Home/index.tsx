@@ -1,6 +1,11 @@
 import { ScreenContainer, Spinner, TodoCard } from "@/components";
+import { isApiFailureResult } from "@/core/api/utils";
 import { Todo } from "@/core/models";
-import { todoQueries } from "@/core/react-query";
+import {
+    todoQueries,
+    useDeleteTodoMutation,
+    useUpdateTodoMutation,
+} from "@/core/react-query";
 import { HomeScreenProps, RouteName } from "@/navigation";
 import { GlobalStyles } from "@/theme";
 import { useInfiniteQuery } from "@tanstack/react-query";
@@ -23,9 +28,30 @@ export function HomeScreen({ navigation }: HomeScreenProps): JSX.Element {
         refetch,
     } = useInfiniteQuery(todoQueries.list());
     const todos = data?.pages.flatMap((page) => page.value?.data ?? []) ?? [];
+    const { isPending: isDeleting, mutate: deleteMutaiton } =
+        useDeleteTodoMutation();
+    const { isPending: isUpdating, mutate: updateMutation } =
+        useUpdateTodoMutation();
 
-    const onToggleCompleteTodo = (todo: Todo) => () => {};
-    const onDeleteTodo = (todo: Todo) => () => {};
+    const onToggleCompleteTodo = (todo: Todo) => () => {
+        updateMutation(
+            {
+                ...todo,
+                completed: !todo.completed,
+            },
+            {
+                onSuccess: () => {
+                    refetch();
+                },
+            }
+        );
+    };
+    const onDeleteTodo = (todo: Todo) => () => {
+        deleteMutaiton(
+            { id: todo?.documentId ?? "" },
+            { onSuccess: () => refetch() }
+        );
+    };
     const onEndReached = () => {
         if (hasNextPage && !isFetchingNextPage) {
             fetchNextPage();
@@ -43,6 +69,7 @@ export function HomeScreen({ navigation }: HomeScreenProps): JSX.Element {
     return (
         <ScreenContainer>
             <FlatList
+                showsHorizontalScrollIndicator={false}
                 contentContainerStyle={GlobalStyles.fg1}
                 data={todos}
                 keyExtractor={(todo) => todo.documentId ?? ""}
@@ -83,7 +110,7 @@ export function HomeScreen({ navigation }: HomeScreenProps): JSX.Element {
                 }
             />
 
-            <Spinner visible={isPending} />
+            <Spinner visible={isPending || isDeleting || isUpdating} />
         </ScreenContainer>
     );
 }

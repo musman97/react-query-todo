@@ -39,4 +39,29 @@ export const ApiService = {
             method: HttpMethod.Post,
             data: { data: { title, description } },
         }),
+    updateTodo: (todo: Todo) => (
+        console.log({
+            data: {
+                title: todo.title,
+                description: todo.description,
+                completed: todo.completed,
+            },
+        }),
+        apiHandler.makeApiRequest<Todo, { data: Todo }>({
+            endpoint: `${ApiEndpoints.todos}/${todo.documentId}`,
+            method: HttpMethod.Put,
+            data: {
+                data: {
+                    title: todo.title,
+                    description: todo.description,
+                    completed: todo.completed,
+                },
+            },
+        })
+    ),
+    deleteTodo: (id: Todo["documentId"]) =>
+        apiHandler.makeApiRequest<Todo>({
+            endpoint: `${ApiEndpoints.todos}/${id}`,
+            method: HttpMethod.Delete,
+        }),
 } as const;

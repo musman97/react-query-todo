@@ -4,16 +4,18 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { JSX, useState } from "react";
 import { Button, TextInput, TouchableOpacity } from "react-native";
 import { styles } from "./styles";
-import { useAddTodoMutation } from "@/core/react-query";
+import { useAddTodoMutation, useUpdateTodoMutation } from "@/core/react-query";
 import { dismissKeyboard } from "@/utils";
 
 export function DetailsScreen({
     navigation,
     route,
 }: DetailsScreenProps): JSX.Element {
-    const { todo } = route?.params ?? {};
+    const { todo, operation } = route?.params ?? {};
 
-    const { isPending, mutate } = useAddTodoMutation();
+    const { isPending: isAdding, mutate: addMutation } = useAddTodoMutation();
+    const { isPending: isUpdating, mutate: updateMutation } =
+        useUpdateTodoMutation();
 
     const [title, setTitle] = useState(() => todo?.title ?? "");
     const [description, setDescription] = useState(
@@ -24,10 +26,21 @@ export function DetailsScreen({
     const onDescriptionTextChanged = (text: string) => setDescription(text);
     const onTodoSaved = () => {
         dismissKeyboard();
-        mutate(
-            { title, description },
-            { onSuccess: () => navigation.goBack() }
-        );
+        if (operation === "create") {
+            addMutation(
+                { title, description },
+                {
+                    onSuccess: () => navigation.goBack(),
+                }
+            );
+        } else if (operation === "update") {
+            updateMutation(
+                { ...todo, title, description },
+                {
+                    onSuccess: () => navigation.goBack(),
+                }
+            );
+        }
     };
 
     return (
@@ -53,7 +66,7 @@ export function DetailsScreen({
 
             <Button title="Save" onPress={onTodoSaved} />
 
-            <Spinner visible={isPending} />
+            <Spinner visible={isAdding || isUpdating} />
         </ScreenContainer>
     );
 }
