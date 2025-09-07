@@ -32,6 +32,12 @@ export function HomeScreen({ navigation }: HomeScreenProps): JSX.Element {
                         todo={item}
                         onToggleComplete={onToggleCompleteTodo(item)}
                         onDelete={onDeleteTodo(item)}
+                        onPress={() =>
+                            navigation.navigate(RouteName.Details, {
+                                operation: "update",
+                                todo: item,
+                            })
+                        }
                     />
                 )}
                 refreshControl={

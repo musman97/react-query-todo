@@ -27,7 +27,7 @@ export const ApiEndpoints = {
     todos: `${todos}`,
 };
 
-export const BaseUrl = "https://95856d44bb07.ngrok-free.app/api";
+export const BaseUrl = "https://4c286fdbda91.ngrok-free.app/api";
 
 export const NetworkErrorMessage = "Network Error";
 

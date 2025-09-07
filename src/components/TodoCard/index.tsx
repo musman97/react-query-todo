@@ -7,11 +7,12 @@ import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 
 export function TodoCard({
     todo: { title, description, completed },
+    onPress,
     onToggleComplete,
     onDelete,
 }: TodoCardProps): JSX.Element {
     return (
-        <View style={styles.container}>
+        <TouchableOpacity style={styles.container} onPress={onPress}>
             <Text style={styles.titleText}>{title}</Text>
             {!!description && (
                 <Text style={styles.descriptionText}>{description}</Text>
@@ -37,7 +38,7 @@ export function TodoCard({
                     <AntDesign name="delete" size={24} color="red" />
                 </TouchableOpacity>
             </View>
-        </View>
+        </TouchableOpacity>
     );
 }
 
