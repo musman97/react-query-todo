@@ -1,7 +1,7 @@
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { RootNavigationParamList } from "./types";
-import { RouteNames } from "./routeNames";
+import { RouteName } from "./routeNames";
 import { DetailsScreen, HomeScreen } from "@/screens";
 import { stackNavScreenOptions } from "./config";
 
@@ -12,11 +12,11 @@ export function RootNavigator() {
         <NavigationContainer>
             <RootStack.Navigator screenOptions={stackNavScreenOptions}>
                 <RootStack.Screen
-                    name={RouteNames.Home}
+                    name={RouteName.Home}
                     component={HomeScreen}
                 />
                 <RootStack.Screen
-                    name={RouteNames.Details}
+                    name={RouteName.Details}
                     component={DetailsScreen}
                 />
             </RootStack.Navigator>

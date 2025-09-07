@@ -1,11 +1,15 @@
 import { ScreenContainer } from "@/components";
+import { DetailsScreenProps } from "@/navigation";
 import { JSX } from "react";
-import { Text } from "react-native";
+import { Text, TouchableOpacity } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
 
-export function DetailsScreen(): JSX.Element {
+export function DetailsScreen({ navigation }: DetailsScreenProps): JSX.Element {
     return (
         <ScreenContainer>
-            <Text>Details Screen</Text>
+            <TouchableOpacity onPress={navigation.goBack}>
+                <Ionicons name="arrow-back" size={24} />
+            </TouchableOpacity>
         </ScreenContainer>
     );
 }

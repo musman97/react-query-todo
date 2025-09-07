@@ -1,4 +1,4 @@
-export const RouteNames = {
-    Home: "Home",
-    Details: "Details",
-};
+export enum RouteName {
+    Home = "Home",
+    Details = "Details",
+}

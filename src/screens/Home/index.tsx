@@ -1,11 +1,18 @@
 import { ScreenContainer, Spinner, TodoCard } from "@/components";
 import { Todo } from "@/core/models";
 import { todoQueries } from "@/core/react-query";
+import { HomeScreenProps, RouteName } from "@/navigation";
+import { GlobalStyles } from "@/theme";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { JSX } from "react";
-import { ActivityIndicator, FlatList, RefreshControl } from "react-native";
+import {
+    ActivityIndicator,
+    Button,
+    FlatList,
+    RefreshControl,
+} from "react-native";
 
-export function HomeScreen(): JSX.Element {
+export function HomeScreen({ navigation }: HomeScreenProps): JSX.Element {
     const { data, isFetching, isFetchingNextPage, refetch } = useInfiniteQuery(
         todoQueries.list()
     );
@@ -17,6 +24,7 @@ export function HomeScreen(): JSX.Element {
     return (
         <ScreenContainer>
             <FlatList
+                contentContainerStyle={GlobalStyles.fg1}
                 data={todos}
                 keyExtractor={(todo) => todo.documentId ?? ""}
                 renderItem={({ item }) => (
@@ -36,6 +44,15 @@ export function HomeScreen(): JSX.Element {
                     isFetchingNextPage ? (
                         <ActivityIndicator color="#000" size="large" />
                     ) : null
+                }
+            />
+
+            <Button
+                title="Add Todo"
+                onPress={() =>
+                    navigation.navigate(RouteName.Details, {
+                        operation: "create",
+                    })
                 }
             />
 
