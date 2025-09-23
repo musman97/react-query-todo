@@ -1,5 +1,4 @@
 import { ScreenContainer, Spinner, TodoCard } from "@/components";
-import { isApiFailureResult } from "@/core/api/utils";
 import { Todo } from "@/core/models";
 import {
     todoQueries,
@@ -47,10 +46,7 @@ export function HomeScreen({ navigation }: HomeScreenProps): JSX.Element {
         );
     };
     const onDeleteTodo = (todo: Todo) => () => {
-        deleteMutaiton(
-            { id: todo?.documentId ?? "" },
-            { onSuccess: () => refetch() }
-        );
+        deleteMutaiton({ id: todo?.id ?? -1 }, { onSuccess: () => refetch() });
     };
     const onEndReached = () => {
         if (hasNextPage && !isFetchingNextPage) {
@@ -72,7 +68,7 @@ export function HomeScreen({ navigation }: HomeScreenProps): JSX.Element {
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={GlobalStyles.fg1}
                 data={todos}
-                keyExtractor={(todo) => todo.documentId ?? ""}
+                keyExtractor={(todo) => `${todo.id ?? -1}`}
                 renderItem={({ item }) => (
                     <TodoCard
                         todo={item}

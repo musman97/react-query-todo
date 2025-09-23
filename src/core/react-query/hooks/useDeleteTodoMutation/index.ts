@@ -4,6 +4,5 @@ import { Todo } from "@/core/models";
 
 export const useDeleteTodoMutation = () =>
     useMutation({
-        mutationFn: ({ id }: { id: Todo["documentId"] }) =>
-            ApiService.deleteTodo(id),
+        mutationFn: ({ id }: { id: Todo["id"] }) => ApiService.deleteTodo(id),
     });

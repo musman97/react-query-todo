@@ -22,7 +22,7 @@ export enum ApiState {
     Failure = "Failure",
 }
 
-const todos = "/articles";
+const todos = "/todo";
 export const ApiEndpoints = {
     todos: `${todos}`,
 };

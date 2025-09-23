@@ -9,12 +9,10 @@ const apiHandler = createApiHandler({
 });
 
 const paginationParams = (page: number) => ({
-    "pagination[page]": `${page}`,
-    "pagination[pageSize]": "10",
+    page: `${page}`,
+    limit: "10",
 });
-const filterByCompletedParams = {
-    "filters[completed][$eq]": "true",
-};
+const filterByCompletedParams = {};
 
 export const ApiService = {
     fetchAllTodos: (page: number) =>
@@ -31,35 +29,20 @@ export const ApiService = {
         }),
 
     addTodo: (title: string, description: string) =>
-        apiHandler.makeApiRequest<
-            Todo,
-            { data: { title: string; description: string } }
-        >({
-            endpoint: ApiEndpoints.todos,
-            method: HttpMethod.Post,
-            data: { data: { title, description } },
+        apiHandler.makeApiRequest<Todo, { title: string; description: string }>(
+            {
+                endpoint: ApiEndpoints.todos,
+                method: HttpMethod.Post,
+                data: { title, description },
+            }
+        ),
+    updateTodo: (todo: Todo) =>
+        apiHandler.makeApiRequest<Todo, Todo>({
+            endpoint: `${ApiEndpoints.todos}/${todo.id}`,
+            method: HttpMethod.Patch,
+            data: todo,
         }),
-    updateTodo: (todo: Todo) => (
-        console.log({
-            data: {
-                title: todo.title,
-                description: todo.description,
-                completed: todo.completed,
-            },
-        }),
-        apiHandler.makeApiRequest<Todo, { data: Todo }>({
-            endpoint: `${ApiEndpoints.todos}/${todo.documentId}`,
-            method: HttpMethod.Put,
-            data: {
-                data: {
-                    title: todo.title,
-                    description: todo.description,
-                    completed: todo.completed,
-                },
-            },
-        })
-    ),
-    deleteTodo: (id: Todo["documentId"]) =>
+    deleteTodo: (id: Todo["id"]) =>
         apiHandler.makeApiRequest<Todo>({
             endpoint: `${ApiEndpoints.todos}/${id}`,
             method: HttpMethod.Delete,
